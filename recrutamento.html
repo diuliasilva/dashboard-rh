@@ -92,6 +92,8 @@ tr:last-child td{border-bottom:none;}
 .vaga-mes-set{background:rgba(220,38,38,.12);color:var(--red);}
 .fech-sep td{background:rgba(22,163,74,.10);color:#15803D;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-top:2px solid #16A34A;border-bottom:none;}
 .fech-row td{background:rgba(22,163,74,.05);}
+.hold-row td{background:rgba(240,165,0,.07);}
+.hold-row td:first-child{box-shadow:inset 4px 0 0 #F0A500;}
 .fech-row td:first-child{box-shadow:inset 4px 0 0 #16A34A;}
 .badge-done{background:#16A34A;color:#fff;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;}
 .fech-cand{font-weight:700;color:#15803D;font-size:13px;}
@@ -177,6 +179,7 @@ const VAGAS_ABERTAS = [
   {vaga:"Ajudante 2º turno",            tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:61, status:"Aberta"},
   {vaga:"Recepção",      tipo:"Sub/ Evelin",           abertura:"26/10/2026", diasAberto:36, status:"Aberta"},
   {vaga:"Executivo Comercial SP",       tipo:"—",                     abertura:"03/11/2026", diasAberto:28, status:"Aberta"},
+  {vaga:"Auxiliar/Analista Oper. 2T",   tipo:"Sub/ Maju",             abertura:"05/11/2026", diasAberto:26, status:"Stand by", obs:"Stand by até o final de dezembro"},
   {vaga:"Auxiliar de Atendimento",      tipo:"Sub/ Douglas",          abertura:"09/11/2026", diasAberto:15, status:"Fechada", candidato:"Juliana", fechamento:"04/12"},
 ];
 
@@ -705,15 +708,16 @@ function diasAbertoClass(d){return d>=30?'dias-aberto-warn':d>=15?'dias-aberto-m
 function renderVagasAbertas(containerId){
   const el=document.getElementById(containerId); if(!el) return;
   const abertas=VAGAS_ABERTAS.filter(v=>v.status==='Aberta');
+  const standby=VAGAS_ABERTAS.filter(v=>v.status==='Stand by');
   const fechadas=VAGAS_ABERTAS.filter(v=>v.status==='Fechada');
   if(!VAGAS_ABERTAS.length){el.innerHTML='';return;}
-  const rows=abertas.map(v=>`<tr>
+  const rows=[...abertas,...standby].map(v=>`<tr${v.status==='Stand by'?' class="hold-row"':''}>
     <td><b>${v.vaga}</b>${mesTag(v.abertura)}</td>
     <td style="color:var(--fg2);font-size:12px">${v.tipo}</td>
     <td>${v.abertura.slice(0,5)}</td>
     <td class="${diasAbertoClass(v.diasAberto)}">${v.diasAberto}d</td>
-    <td><span class="badge-open">Aberta</span></td>
-    <td style="color:var(--fg2);font-size:12px">—</td></tr>`).join('');
+    <td>${v.status==='Stand by'?'<span class="badge-hold">⏸ Stand by</span>':'<span class="badge-open">Aberta</span>'}</td>
+    <td style="color:${v.status==='Stand by'?'#b87c00;font-weight:600':'var(--fg2)'};font-size:12px">${v.obs||'—'}</td></tr>`).join('');
   const rowsFech=fechadas.length?`<tr class="fech-sep"><td colspan="6">✅ Vagas fechadas na semana (${fechadas.length})</td></tr>`+fechadas.map(v=>`<tr class="fech-row">
     <td><b>${v.vaga}</b>${mesTag(v.abertura)}</td>
     <td style="color:var(--fg2);font-size:12px">${v.tipo}</td>
@@ -726,7 +730,7 @@ function renderVagasAbertas(containerId){
     <div class="vagas-abertas-card">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
         <div><div class="card-title">🔓 Vagas em Aberto — SC</div>
-          <div class="card-note">${abertas.length} vaga(s) ativa(s)${fechadas.length?` · ${fechadas.length} fechada(s) na semana`:''} · ref. semana ${ultimaSem.label} · atualizado em ${new Date().toLocaleDateString('pt-BR')}</div></div>
+          <div class="card-note">${abertas.length} vaga(s) ativa(s)${standby.length?` · ${standby.length} em stand by`:''}${fechadas.length?` · ${fechadas.length} fechada(s) na semana`:''} · ref. semana ${ultimaSem.label} · atualizado em ${new Date().toLocaleDateString('pt-BR')}</div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;align-items:center">
           <span style="color:var(--red);font-weight:600">■ ≥30d urgente</span>
           <span style="color:var(--orange);font-weight:600">■ 15–29d atenção</span>
