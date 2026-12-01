@@ -74,6 +74,7 @@ tr:last-child td{border-bottom:none;}
 .track{flex:1;height:5px;background:var(--border);border-radius:3px;min-width:50px;overflow:hidden;}
 .fill{height:100%;border-radius:3px;}
 .badge-open{color:var(--green);background:rgba(22,163,74,.1);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:600;}
+.badge-hold{color:#b87c00;background:rgba(240,165,0,.15);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:600;white-space:nowrap;}
 .badge-closed{color:var(--fg2);background:var(--border);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:600;}
 .month-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:20px;}
 .month-kpi{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);}
@@ -173,13 +174,10 @@ tr:last-child td{border-bottom:none;}
 // ═══════════════════════════════════════════════════════════════
 
 const VAGAS_ABERTAS = [
-  {vaga:"Ajudante 2º turno",            tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:53, status:"Aberta"},
-  {vaga:"Recepção (vaga anônima)",      tipo:"Sub/ Evelin",           abertura:"26/10/2026", diasAberto:28, status:"Aberta"},
-  {vaga:"Executivo Comercial SP",       tipo:"—",                     abertura:"03/11/2026", diasAberto:20, status:"Aberta"},
-  {vaga:"Auxiliar/Analista Oper. 2T",   tipo:"Sub/ Maju",             abertura:"05/11/2026", diasAberto:18, status:"Aberta"},
-  {vaga:"Auxiliar de Atendimento",      tipo:"Sub/ Douglas",          abertura:"09/11/2026", diasAberto:14, status:"Aberta"},
-  {vaga:"Conferente 2º turno",          tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:49, status:"Fechada", candidato:"Luiz Fernando", fechamento:"25/11"},
-  {vaga:"Motorista 1º turno",           tipo:"Sub/ Heber",            abertura:"22/10/2026", diasAberto:28, status:"Fechada", candidato:"Luiz Carlos",   fechamento:"25/11"},
+  {vaga:"Ajudante 2º turno",            tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:61, status:"Aberta"},
+  {vaga:"Recepção (vaga anônima)",      tipo:"Sub/ Evelin",           abertura:"26/10/2026", diasAberto:36, status:"Aberta"},
+  {vaga:"Executivo Comercial SP",       tipo:"—",                     abertura:"03/11/2026", diasAberto:28, status:"Aberta"},
+  {vaga:"Auxiliar de Atendimento",      tipo:"Sub/ Douglas",          abertura:"09/11/2026", diasAberto:15, status:"Fechada", candidato:"Juliana", fechamento:"04/12"},
 ];
 
 const SEMANAS = [
@@ -276,6 +274,19 @@ const SEMANAS = [
       {vaga:"Ajudante 2º turno",           cvs:2,  reprov:1,  aprov:1, taxaAprov:0.50, entrevRH:0, entrevGestor:0, status:"Aberta"},
     ],
     obs:"Semana 13–19/11 — SC, incluindo Executivo Comercial SP (43 CVs), como na planilha. 2 vagas fechadas: Conferente 2T (Luiz Fernando) e Motorista 1T Sub/Heber (Luiz Carlos), ambos com admissão em 25/11. SP: +22 CVs (Ajudante 11, Motorista 11)."
+  },
+  {
+    id:"sem-2011", mes:"2026-11", ordem:4,
+    label:"20/11 a 26/11",
+    cvs:40, reprov:14, aprov:6, entrevRH:4, entrevGestor:0, taxaAprov:0.15,
+    vagas:[
+      {vaga:"Recepção (vaga anônima)",     cvs:23, reprov:13,   aprov:4,    taxaAprov:0.17, entrevRH:4, entrevGestor:0, status:"Aberta",   obs:"6 CVs sem triagem registrada"},
+      {vaga:"Executivo Comercial SP",      cvs:12, reprov:null, aprov:null, taxaAprov:null, entrevRH:0, entrevGestor:0, status:"Aberta",   obs:"Triagem não registrada na planilha"},
+      {vaga:"Ajudante 2º turno",           cvs:3,  reprov:null, aprov:1,    taxaAprov:0.33, entrevRH:0, entrevGestor:0, status:"Aberta",   obs:"Reprovados não registrados"},
+      {vaga:"Auxiliar de Atendimento",     cvs:1,  reprov:0,    aprov:1,    taxaAprov:1.0,  entrevRH:0, entrevGestor:0, status:"Fechada",  obs:"Vaga fechada 24/11 — Juliana"},
+      {vaga:"Auxiliar/Analista Oper. 2T",  cvs:1,  reprov:1,    aprov:0,    taxaAprov:0.0,  entrevRH:0, entrevGestor:0, status:"Stand by", obs:"Vaga em stand by até o final de dezembro"},
+    ],
+    obs:"Semana 20–26/11 — SC. 40 CVs recebidos; 20 sem triagem registrada na planilha (Exec. Comercial 12, Recepção 6, Ajudante 2). Auxiliar de Atendimento fechada em 24/11 (Juliana). Auxiliar/Analista Oper. 2T em stand by até o final de dezembro. SP: +2 CVs (Ajudante 1, Motorista 1 — ambos aprovados)."
   }
 ];
 
@@ -535,7 +546,7 @@ function renderTrend(){
   const last=SEMANAS[SEMANAS.length-1],li=SEMANAS.length-1;
   g.append('text').attr('x',x(labels[li])+10).attr('y',y(last.cvs))
     .attr('dominant-baseline','middle').attr('font-size',10).attr('font-family','Inter,sans-serif').attr('fill',COLORS[0]).text(`CVs: ${fmt(last.cvs)}`);
-  g.append('text').attr('x',x(labels[li])+10).attr('y',y(last.aprov)+14)
+  g.append('text').attr('x',x(labels[li])+10).attr('y',Math.min(y(last.aprov)+14,iH-16))
     .attr('dominant-baseline','middle').attr('font-size',10).attr('font-family','Inter,sans-serif').attr('fill',COLORS[1]).text(`Aprov: ${fmt(last.aprov)}`);
   g.append('rect').attr('width',iW).attr('height',iH).attr('fill','transparent').style('cursor','crosshair')
     .on('mousemove',function(ev){
@@ -579,8 +590,8 @@ function renderTable(wk){
   document.getElementById('vaga-tbody').innerHTML=(wk.vagas||[]).map(v=>{
     const t=v.taxaAprov,pct=fmtP(t),col=taxaColor(t);
     const fill=t!=null?Math.min(100,t*100)+'%':'0%';
-    const badge=v.status==='Fechada'?`<span class="badge-closed">Fechada</span>`:`<span class="badge-open">Aberta</span>`;
-    return `<tr><td><b>${v.vaga}</b></td><td>${fmt(v.cvs??0)}</td><td>${fmt(v.reprov??0)}</td><td>${fmt(v.aprov??0)}</td>
+    const badge=v.status==='Fechada'?`<span class="badge-closed">Fechada</span>`:v.status==='Stand by'?`<span class="badge-hold">Stand by</span>`:`<span class="badge-open">Aberta</span>`;
+    return `<tr><td><b>${v.vaga}</b></td><td>${numOrDash(v.cvs)}</td><td>${numOrDash(v.reprov)}</td><td>${numOrDash(v.aprov)}</td>
       <td><div class="bar-wrap"><div class="track"><div class="fill" style="width:${fill};background:${col}"></div></div><span style="min-width:34px">${pct}</span></div></td>
       <td class="num-rh">${numOrDash(v.entrevRH)}</td><td class="num-gest">${numOrDash(v.entrevGestor)}</td>
       <td>${badge}</td><td style="font-size:11px;color:var(--fg2);max-width:220px">${v.obs||'—'}</td></tr>`;
