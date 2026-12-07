@@ -38,6 +38,10 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--f
 .sub-btn{background:var(--panel);border:1.5px solid var(--border);border-radius:20px;
   padding:5px 14px;font-size:13px;font-weight:500;cursor:pointer;color:var(--fg2);
   transition:.15s;font-family:'Inter',system-ui,sans-serif;}
+.wk-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 10px 4px 4px;border:1px solid var(--border);border-radius:24px;background:var(--panel);}
+.wk-month{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--fg2);padding:0 6px 0 8px;}
+.wk-group .sub-btn{border-color:transparent;background:var(--bg);}
+.wk-group .sub-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
 .sub-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px;}
 .kpi{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
@@ -301,7 +305,7 @@ const SEMANAS = [
     obs:"Semana 20–26/11 — SC. 40 CVs recebidos; 20 sem triagem registrada na planilha (Exec. Comercial 12, Recepção 6, Ajudante 2). Auxiliar de Atendimento fechada em 24/11 (Juliana). Auxiliar/Analista Oper. 2T em stand by até o final de dezembro. SP: +2 CVs (Ajudante 1, Motorista 1 — ambos aprovados)."
   },
   {
-    id:"sem-2711", mes:"2026-11", ordem:5,
+    id:"sem-2711", mes:"2026-12", ordem:1,
     label:"27/11 a 03/12",
     cvs:20, reprov:5, aprov:8, entrevRH:5, entrevGestor:0, taxaAprov:0.40,
     vagas:[
@@ -401,6 +405,29 @@ const MESES = [
     ],
     mediaDias:17,
     obs:"Dados completos de outubro (01/10–30/10). 3 contratações no mês. 4 vagas ainda em aberto ao final do mês."
+  },
+  {
+    id:"mes-1126", label:"Novembro 2026", ano:2026, mes:11,
+    cvs:246, reprov:172, aprov:43, entrevRH:18, entrevGestor:8, taxaAprov:0.175, contratacoes:3,
+    semanas:["sem-0311","sem-0911","sem-1311","sem-2011"],
+    vagas:[
+      {vaga:"Executivo Comercial SP",      cvs:55, reprov:43, aprov:0,  taxaAprov:0.0,  entrevRH:0, entrevGestor:1, contrat:0, obs:"12 CVs sem triagem registrada; stand by até jan/2027"},
+      {vaga:"Auxiliar/Analista Oper. 2T",  cvs:48, reprov:33, aprov:13, taxaAprov:0.27, entrevRH:5, entrevGestor:2, contrat:0, obs:"Stand by até o fim de dezembro"},
+      {vaga:"Recepção",                    cvs:36, reprov:20, aprov:10, taxaAprov:0.28, entrevRH:6, entrevGestor:0, contrat:0, obs:"Fechada em dezembro (Luana)"},
+      {vaga:"Motorista 1º turno",          cvs:35, reprov:24, aprov:7,  taxaAprov:0.20, entrevRH:3, entrevGestor:2, contrat:1, obs:"Luiz Carlos adm. 25/11"},
+      {vaga:"Auxiliar de Atendimento",     cvs:33, reprov:24, aprov:8,  taxaAprov:0.24, entrevRH:2, entrevGestor:2, contrat:0, obs:"Juliana — admissão em dezembro"},
+      {vaga:"Conferente 2º turno",         cvs:24, reprov:23, aprov:1,  taxaAprov:0.04, entrevRH:1, entrevGestor:1, contrat:1, obs:"Luiz Fernando adm. 25/11"},
+      {vaga:"Ajudante 2º turno",           cvs:8,  reprov:3,  aprov:3,  taxaAprov:0.38, entrevRH:0, entrevGestor:0, contrat:0, obs:"2 CVs sem triagem registrada"},
+      {vaga:"Ajudante 1º turno",           cvs:7,  reprov:2,  aprov:1,  taxaAprov:0.14, entrevRH:1, entrevGestor:0, contrat:1, obs:"Weslen adm. 12/11"},
+    ],
+    fechamento:[
+      {vaga:"Ajudante 1º turno",       tipo:"Sub/ Alan",      abertura:"01/10", fechamento:"09/11", admissao:"12/11", dias:39, candidato:"Weslen",        entrevRH:2, entrevGestor:0},
+      {vaga:"Conferente 2º turno",     tipo:"Aumento Quadro", abertura:"01/10", fechamento:"19/11", admissao:"25/11", dias:49, candidato:"Luiz Fernando", entrevRH:3, entrevGestor:2},
+      {vaga:"Motorista 1º turno",      tipo:"Sub/ Heber",     abertura:"22/10", fechamento:"19/11", admissao:"25/11", dias:28, candidato:"Luiz Carlos",   entrevRH:5, entrevGestor:2},
+      {vaga:"Auxiliar de Atendimento", tipo:"Sub/ Douglas",   abertura:"09/11", fechamento:"24/11", admissao:"04/12", dias:15, candidato:"Juliana",       entrevRH:2, entrevGestor:2},
+    ],
+    mediaDias:33,
+    obs:"Novembro/2026 (semanas 03/11 a 26/11) — 246 CVs, 18 entrevistas RH e 8 com gestor. 4 vagas fechadas (média 33 dias) e 3 admissões no mês. A partir da semana 27/11–03/12 os dados entram em dezembro."
   }
 ];
 
@@ -448,12 +475,19 @@ function renderSemanas(){
 
 function renderWeekTabs(){
   const wrap=document.getElementById('week-tabs'); wrap.innerHTML='';
+  const nomes=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  let grp=null,cur=null;
   SEMANAS.forEach((w,i)=>{
+    if(w.mes!==cur){
+      cur=w.mes; grp=document.createElement('div'); grp.className='wk-group';
+      const lb=document.createElement('span'); lb.className='wk-month';
+      lb.textContent=nomes[parseInt(w.mes.split('-')[1])-1]; grp.appendChild(lb); wrap.appendChild(grp);
+    }
     const btn=document.createElement('button');
     btn.className='sub-btn'+(i===selSem?' active':'');
     btn.textContent=w.label;
     btn.onclick=()=>{selSem=i;renderSemanas();};
-    wrap.appendChild(btn);
+    grp.appendChild(btn);
   });
 }
 
@@ -673,6 +707,7 @@ function renderMonthContent(){
       <td style="font-size:11px;color:var(--fg2)">${v.obs||'—'}</td></tr>`;
   }).join('');
   const fech=m.fechamento||[];
+  const fechEnt=fech.some(f=>f.entrevRH!=null);
   const fechHtml=fech.length?`
     <div class="table-card" style="margin-bottom:24px">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -682,12 +717,12 @@ function renderMonthContent(){
           <div style="font-size:11px;color:var(--fg2);text-transform:uppercase;letter-spacing:.4px">Média do Mês</div></div>`:''}
       </div>
       <table style="min-width:600px"><thead><tr>
-        <th>Cargo / Vaga</th><th>Tipo</th><th>Abertura</th><th>Fechamento</th><th>Admissão</th><th>Dias em Aberto</th><th>Candidato</th>
+        <th>Cargo / Vaga</th><th>Tipo</th><th>Abertura</th><th>Fechamento</th><th>Admissão</th><th>Dias em Aberto</th><th>Candidato</th>${fechEnt?'<th>Entrevistas até fechar</th>':''}
       </tr></thead><tbody>
         ${fech.map(f=>`<tr><td><b>${f.vaga}</b></td><td style="color:var(--fg2);font-size:12px">${f.tipo}</td>
           <td>${f.abertura}</td><td style="color:var(--teal);font-weight:600">${f.fechamento}</td>
           <td style="color:var(--orange);font-weight:600">${f.admissao}</td><td>${diasBadge(f.dias)}</td>
-          <td style="font-size:12px;color:var(--fg2)">${f.candidato}</td></tr>`).join('')}
+          <td style="font-size:12px;color:var(--fg2)">${f.candidato}</td>${fechEnt?`<td style="white-space:nowrap">${f.entrevRH!=null?`<b>${f.entrevRH+f.entrevGestor}</b> <span style="font-size:11px;color:var(--fg2)">· <span style="color:#0B6E8A">RH ${f.entrevRH}</span> · <span style="color:#b87c00">Gestor ${f.entrevGestor}</span></span>`:'—'}</td>`:''}</tr>`).join('')}
       </tbody></table>
     </div>`:'' ;
   const semsHtml=semDoMes.length?`
