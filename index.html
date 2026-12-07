@@ -708,11 +708,15 @@ function render(m){
     <td><span class="badge ${x.tipo==='COLABORADOR'?'b-col':'b-exp'}">${x.tipo}</span></td></tr>
   `).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px">Nenhum desligamento</td></tr>';
 
-  // Experiência
+  // Experiência (agrupado: todos SC em ordem alfabética, depois todos SP em ordem alfabética)
   const expSC=s.experiencia.filter(e=>e.un==='SC').length;
   const expSP=s.experiencia.filter(e=>e.un==='SP').length;
   document.getElementById('exp-count').textContent=`(SC: ${expSC} | SP: ${expSP})`;
-  document.getElementById('exp-ul').innerHTML=s.experiencia.map(e=>`
+  const expSorted=[...s.experiencia].sort((a,b)=>{
+    if(a.un!==b.un) return a.un==='SC'?-1:1;
+    return a.nome.localeCompare(b.nome,'pt-BR');
+  });
+  document.getElementById('exp-ul').innerHTML=expSorted.map(e=>`
     <li class="exp-item"><span style="font-weight:500">${e.nome}</span><span class="badge b-${e.un.toLowerCase()}">${e.un}</span></li>
   `).join('');
 
