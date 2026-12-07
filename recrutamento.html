@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>R&S PortoEX SC</title>
+<meta name="claude:search" content="Painel semanal e mensal de recrutamento e seleção da unidade SC. Mostra vagas em aberto, em stand by e fechadas, entrevistas do RH e do gestor por vaga, currículos recebidos, reprovados e aprovados, e o histórico por semana. Visual de dashboard com cartões de indicadores, gráficos de barras e tabelas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 
@@ -176,11 +177,10 @@ tr:last-child td{border-bottom:none;}
 // ═══════════════════════════════════════════════════════════════
 
 const VAGAS_ABERTAS = [
-  {vaga:"Ajudante 2º turno",            tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:61, status:"Aberta"},
-  {vaga:"Recepção",      tipo:"Sub/ Evelin",           abertura:"26/10/2026", diasAberto:36, status:"Aberta"},
-  {vaga:"Executivo Comercial SP",       tipo:"—",                     abertura:"03/11/2026", diasAberto:28, status:"Aberta"},
-  {vaga:"Auxiliar/Analista Oper. 2T",   tipo:"Sub/ Maju",             abertura:"05/11/2026", diasAberto:26, status:"Stand by", obs:"Stand by até o final de dezembro"},
-  {vaga:"Auxiliar de Atendimento",      tipo:"Sub/ Douglas",          abertura:"09/11/2026", diasAberto:15, status:"Fechada", candidato:"Juliana", fechamento:"04/12"},
+  {vaga:"Ajudante 2º turno",            tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:67, status:"Aberta"},
+  {vaga:"Executivo Comercial SP",       tipo:"—",                     abertura:"03/11/2026", diasAberto:34, status:"Stand by", obs:"Stand by — retomar a busca em janeiro/2027"},
+  {vaga:"Auxiliar/Analista Oper. 2T",   tipo:"Sub/ Maju",             abertura:"05/11/2026", diasAberto:32, status:"Stand by", obs:"Stand by — retomar a busca no final de dezembro, com início em janeiro/2027"},
+  {vaga:"Recepção",                     tipo:"Sub/ Evelin",           abertura:"26/10/2026", diasAberto:38, status:"Fechada", candidato:"Luana", fechamento:"07/12"},
 ];
 
 const SEMANAS = [
@@ -290,6 +290,17 @@ const SEMANAS = [
       {vaga:"Auxiliar/Analista Oper. 2T",  cvs:1,  reprov:1,    aprov:0,    taxaAprov:0.0,  entrevRH:0, entrevGestor:0, status:"Stand by", obs:"Vaga em stand by até o final de dezembro"},
     ],
     obs:"Semana 20–26/11 — SC. 40 CVs recebidos; 20 sem triagem registrada na planilha (Exec. Comercial 12, Recepção 6, Ajudante 2). Auxiliar de Atendimento fechada em 24/11 (Juliana). Auxiliar/Analista Oper. 2T em stand by até o final de dezembro. SP: +2 CVs (Ajudante 1, Motorista 1 — ambos aprovados)."
+  },
+  {
+    id:"sem-2711", mes:"2026-11", ordem:5,
+    label:"27/11 a 03/12",
+    cvs:20, reprov:5, aprov:8, entrevRH:5, entrevGestor:0, taxaAprov:0.40,
+    vagas:[
+      {vaga:"Recepção",               cvs:8, reprov:3,    aprov:5,    taxaAprov:0.625, entrevRH:4, entrevGestor:0, status:"Fechada",  obs:"1 aprovada — Luana, adm. 07/12"},
+      {vaga:"Executivo Comercial SP", cvs:7, reprov:null, aprov:null, taxaAprov:null,  entrevRH:1, entrevGestor:0, status:"Stand by", obs:"Triagem não registrada; entrevista do Michell com o gestor ficou pendente — vaga em stand by até janeiro/2027"},
+      {vaga:"Ajudante 2º turno",      cvs:5, reprov:2,    aprov:3,    taxaAprov:0.60,  entrevRH:0, entrevGestor:0, status:"Aberta"},
+    ],
+    obs:"Semana 27/11–03/12 — SC. 20 CVs; 7 de Executivo Comercial sem triagem registrada. Recepção fechada (Luana, adm. 07/12). Executivo Comercial SP em stand by até janeiro/2027; Auxiliar/Analista Oper. 2T em stand by, busca retomada no final de dezembro para início em janeiro. Sem registros de SP nesta semana."
   }
 ];
 
@@ -547,9 +558,11 @@ function renderTrend(){
       .attr('cx',(_,i)=>x(labels[i])).attr('cy',d=>y(acc(d)));
   });
   const last=SEMANAS[SEMANAS.length-1],li=SEMANAS.length-1;
-  g.append('text').attr('x',x(labels[li])+10).attr('y',y(last.cvs))
+  let yCv=y(last.cvs), yAp=Math.min(y(last.aprov)+14,iH-16);
+  if(yAp-yCv<14) yCv=yAp-14;
+  g.append('text').attr('x',x(labels[li])+10).attr('y',yCv)
     .attr('dominant-baseline','middle').attr('font-size',10).attr('font-family','Inter,sans-serif').attr('fill',COLORS[0]).text(`CVs: ${fmt(last.cvs)}`);
-  g.append('text').attr('x',x(labels[li])+10).attr('y',Math.min(y(last.aprov)+14,iH-16))
+  g.append('text').attr('x',x(labels[li])+10).attr('y',yAp)
     .attr('dominant-baseline','middle').attr('font-size',10).attr('font-family','Inter,sans-serif').attr('fill',COLORS[1]).text(`Aprov: ${fmt(last.aprov)}`);
   g.append('rect').attr('width',iW).attr('height',iH).attr('fill','transparent').style('cursor','crosshair')
     .on('mousemove',function(ev){
@@ -715,7 +728,7 @@ function renderVagasAbertas(containerId){
     <td><b>${v.vaga}</b>${mesTag(v.abertura)}</td>
     <td style="color:var(--fg2);font-size:12px">${v.tipo}</td>
     <td>${v.abertura.slice(0,5)}</td>
-    <td class="${diasAbertoClass(v.diasAberto)}">${v.diasAberto}d</td>
+    <td class="${v.status==='Stand by'?'dias-aberto-ok':diasAbertoClass(v.diasAberto)}">${v.diasAberto}d</td>
     <td>${v.status==='Stand by'?'<span class="badge-hold">⏸ Stand by</span>':'<span class="badge-open">Aberta</span>'}</td>
     <td style="color:${v.status==='Stand by'?'#b87c00;font-weight:600':'var(--fg2)'};font-size:12px">${v.obs||'—'}</td></tr>`).join('');
   const rowsFech=fechadas.length?`<tr class="fech-sep"><td colspan="6">✅ Vagas fechadas na semana (${fechadas.length})</td></tr>`+fechadas.map(v=>`<tr class="fech-row">
