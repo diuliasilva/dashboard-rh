@@ -305,7 +305,7 @@ const SEMANAS = [
     obs:"Semana 20–26/11 — SC. 40 CVs recebidos; 20 sem triagem registrada na planilha (Exec. Comercial 12, Recepção 6, Ajudante 2). Auxiliar de Atendimento fechada em 24/11 (Juliana). Auxiliar/Analista Oper. 2T em stand by até o final de dezembro. SP: +2 CVs (Ajudante 1, Motorista 1 — ambos aprovados)."
   },
   {
-    id:"sem-2711", mes:"2026-12", ordem:1,
+    id:"sem-2711", mes:"2026-11", ordem:5,
     label:"27/11 a 03/12",
     cvs:20, reprov:5, aprov:8, entrevRH:5, entrevGestor:0, taxaAprov:0.40,
     vagas:[
@@ -408,26 +408,27 @@ const MESES = [
   },
   {
     id:"mes-1126", label:"Novembro 2026", ano:2026, mes:11,
-    cvs:246, reprov:172, aprov:43, entrevRH:18, entrevGestor:8, taxaAprov:0.175, contratacoes:3,
-    semanas:["sem-0311","sem-0911","sem-1311","sem-2011"],
+    cvs:266, reprov:177, aprov:51, entrevRH:23, entrevGestor:8, taxaAprov:0.192, contratacoes:3,
+    semanas:["sem-0311","sem-0911","sem-1311","sem-2011","sem-2711"],
     vagas:[
-      {vaga:"Executivo Comercial SP",      cvs:55, reprov:43, aprov:0,  taxaAprov:0.0,  entrevRH:0, entrevGestor:1, contrat:0, obs:"12 CVs sem triagem registrada; stand by até jan/2027"},
-      {vaga:"Auxiliar/Analista Oper. 2T",  cvs:48, reprov:33, aprov:13, taxaAprov:0.27, entrevRH:5, entrevGestor:2, contrat:0, obs:"Stand by até o fim de dezembro"},
-      {vaga:"Recepção",                    cvs:36, reprov:20, aprov:10, taxaAprov:0.28, entrevRH:6, entrevGestor:0, contrat:0, obs:"Fechada em dezembro (Luana)"},
-      {vaga:"Motorista 1º turno",          cvs:35, reprov:24, aprov:7,  taxaAprov:0.20, entrevRH:3, entrevGestor:2, contrat:1, obs:"Luiz Carlos adm. 25/11"},
-      {vaga:"Auxiliar de Atendimento",     cvs:33, reprov:24, aprov:8,  taxaAprov:0.24, entrevRH:2, entrevGestor:2, contrat:0, obs:"Juliana — admissão em dezembro"},
-      {vaga:"Conferente 2º turno",         cvs:24, reprov:23, aprov:1,  taxaAprov:0.04, entrevRH:1, entrevGestor:1, contrat:1, obs:"Luiz Fernando adm. 25/11"},
-      {vaga:"Ajudante 2º turno",           cvs:8,  reprov:3,  aprov:3,  taxaAprov:0.38, entrevRH:0, entrevGestor:0, contrat:0, obs:"2 CVs sem triagem registrada"},
-      {vaga:"Ajudante 1º turno",           cvs:7,  reprov:2,  aprov:1,  taxaAprov:0.14, entrevRH:1, entrevGestor:0, contrat:1, obs:"Weslen adm. 12/11"},
+      {vaga:"Executivo Comercial SP",      cvs:62, reprov:43, aprov:0,  taxaAprov:0.0,  entrevRH:1,  entrevGestor:1, contrat:0, obs:"19 CVs sem triagem registrada; stand by até jan/2027"},
+      {vaga:"Auxiliar/Analista Oper. 2T",  cvs:48, reprov:33, aprov:13, taxaAprov:0.27, entrevRH:5,  entrevGestor:2, contrat:0, obs:"Stand by até o fim de dezembro"},
+      {vaga:"Recepção",                    cvs:44, reprov:23, aprov:15, taxaAprov:0.34, entrevRH:10, entrevGestor:0, contrat:0, obs:"Luana — admissão em dezembro (07/12); 6 CVs sem triagem registrada"},
+      {vaga:"Motorista 1º turno",          cvs:35, reprov:24, aprov:7,  taxaAprov:0.20, entrevRH:3,  entrevGestor:2, contrat:1, obs:"Luiz Carlos adm. 25/11"},
+      {vaga:"Auxiliar de Atendimento",     cvs:33, reprov:24, aprov:8,  taxaAprov:0.24, entrevRH:2,  entrevGestor:2, contrat:0, obs:"Juliana — admissão em dezembro"},
+      {vaga:"Conferente 2º turno",         cvs:24, reprov:23, aprov:1,  taxaAprov:0.04, entrevRH:1,  entrevGestor:1, contrat:1, obs:"Luiz Fernando adm. 25/11"},
+      {vaga:"Ajudante 2º turno",           cvs:13, reprov:5,  aprov:6,  taxaAprov:0.46, entrevRH:0,  entrevGestor:0, contrat:0, obs:"2 CVs sem triagem registrada"},
+      {vaga:"Ajudante 1º turno",           cvs:7,  reprov:2,  aprov:1,  taxaAprov:0.14, entrevRH:1,  entrevGestor:0, contrat:1, obs:"Weslen adm. 12/11"},
     ],
     fechamento:[
-      {vaga:"Ajudante 1º turno",       tipo:"Sub/ Alan",      abertura:"01/10", fechamento:"09/11", admissao:"12/11", dias:39, candidato:"Weslen",        entrevRH:2, entrevGestor:0},
-      {vaga:"Conferente 2º turno",     tipo:"Aumento Quadro", abertura:"01/10", fechamento:"19/11", admissao:"25/11", dias:49, candidato:"Luiz Fernando", entrevRH:3, entrevGestor:2},
-      {vaga:"Motorista 1º turno",      tipo:"Sub/ Heber",     abertura:"22/10", fechamento:"19/11", admissao:"25/11", dias:28, candidato:"Luiz Carlos",   entrevRH:5, entrevGestor:2},
-      {vaga:"Auxiliar de Atendimento", tipo:"Sub/ Douglas",   abertura:"09/11", fechamento:"24/11", admissao:"04/12", dias:15, candidato:"Juliana",       entrevRH:2, entrevGestor:2},
+      {vaga:"Ajudante 1º turno",       tipo:"Sub/ Alan",      abertura:"01/10", fechamento:"09/11", admissao:"12/11", dias:39, candidato:"Weslen",        entrevRH:2,  entrevGestor:0},
+      {vaga:"Conferente 2º turno",     tipo:"Aumento Quadro", abertura:"01/10", fechamento:"19/11", admissao:"25/11", dias:49, candidato:"Luiz Fernando", entrevRH:3,  entrevGestor:2},
+      {vaga:"Motorista 1º turno",      tipo:"Sub/ Heber",     abertura:"22/10", fechamento:"19/11", admissao:"25/11", dias:28, candidato:"Luiz Carlos",   entrevRH:5,  entrevGestor:2},
+      {vaga:"Auxiliar de Atendimento", tipo:"Sub/ Douglas",   abertura:"09/11", fechamento:"24/11", admissao:"04/12", dias:15, candidato:"Juliana",       entrevRH:2,  entrevGestor:2},
+      {vaga:"Recepção",                tipo:"Sub/ Evelin",    abertura:"26/10", fechamento:"03/12", admissao:"07/12", dias:38, candidato:"Luana",         entrevRH:10, entrevGestor:0},
     ],
-    mediaDias:33,
-    obs:"Novembro/2026 (semanas 03/11 a 26/11) — 246 CVs, 18 entrevistas RH e 8 com gestor. 4 vagas fechadas (média 33 dias) e 3 admissões no mês. A partir da semana 27/11–03/12 os dados entram em dezembro."
+    mediaDias:34,
+    obs:"Novembro/2026 (semanas 03/11 a 03/12) — 266 CVs, 23 entrevistas RH e 8 com gestor. 5 vagas fechadas (média 34 dias) e 3 admissões no mês; Juliana e Luana foram admitidas em dezembro."
   }
 ];
 
