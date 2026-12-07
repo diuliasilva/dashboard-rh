@@ -23,6 +23,17 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .sw-btn{padding:7px 26px;border:none;border-radius:7px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:rgba(255,255,255,.55);background:transparent;transition:all .22s}
 .sw-btn.active{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .sw-btn:hover:not(.active){color:#fff;background:rgba(255,255,255,.1)}
+/* YEAR FOLDER MENU */
+.year-menu{position:relative}
+.yr-btn{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:none;border-radius:9px;padding:9px 18px;color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.yr-btn:hover{background:rgba(255,255,255,.18)}
+.yr-btn svg.chev{width:11px;height:11px;transition:transform .2s;flex-shrink:0}
+.yr-btn.open svg.chev{transform:rotate(180deg)}
+.yr-cur{color:#A0AEFF;font-weight:400;font-size:12.5px;padding-left:9px;border-left:1px solid rgba(255,255,255,.2)}
+.yr-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--navy);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.35);padding:14px;z-index:300;display:none;min-width:max-content}
+.yr-panel.open{display:block}
+.yr-panel-lbl{color:#A0AEFF;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.15)}
+.yr-panel .switcher{background:rgba(255,255,255,.06);flex-wrap:wrap;max-width:620px}
 
 /* LAYOUT */
 .main{padding:20px 28px;max-width:1440px;margin:0 auto}
@@ -219,15 +230,28 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="hdr-title">Dashboard RH — SC & SP</div>
     <div class="hdr-sub">Recursos Humanos · Abr–Nov/2026</div>
   </div>
-  <div class="switcher">
-    <button class="sw-btn" onclick="setMonth('abr')">Abril/2026</button>
-    <button class="sw-btn" onclick="setMonth('mai')">Maio/2026</button>
-    <button class="sw-btn" onclick="setMonth('jun')">Junho/2026</button>
-    <button class="sw-btn" onclick="setMonth('jul')">Julho/2026</button>
-    <button class="sw-btn" onclick="setMonth('ago')">Agosto/2026</button>
-    <button class="sw-btn" onclick="setMonth('set')">Setembro/2026</button>
-    <button class="sw-btn" onclick="setMonth('out')">Outubro/2026</button>
-    <button class="sw-btn active" onclick="setMonth('nov')">Novembro/2026</button>
+  <div class="year-menu" id="year-menu">
+    <button class="yr-btn" id="yr-btn" onclick="toggleYearMenu()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex-shrink:0">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+      </svg>
+      2026
+      <span class="yr-cur" id="yr-cur-lbl">Novembro</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="yr-panel" id="yr-panel">
+      <div class="yr-panel-lbl">2026</div>
+      <div class="switcher">
+        <button class="sw-btn" data-m="abr" onclick="setMonth('abr')">Abril/2026</button>
+        <button class="sw-btn" data-m="mai" onclick="setMonth('mai')">Maio/2026</button>
+        <button class="sw-btn" data-m="jun" onclick="setMonth('jun')">Junho/2026</button>
+        <button class="sw-btn" data-m="jul" onclick="setMonth('jul')">Julho/2026</button>
+        <button class="sw-btn" data-m="ago" onclick="setMonth('ago')">Agosto/2026</button>
+        <button class="sw-btn" data-m="set" onclick="setMonth('set')">Setembro/2026</button>
+        <button class="sw-btn" data-m="out" onclick="setMonth('out')">Outubro/2026</button>
+        <button class="sw-btn active" data-m="nov" onclick="setMonth('nov')">Novembro/2026</button>
+      </div>
+    </div>
   </div>
   <button class="fs-btn" onclick="toggleFS()" id="fs-btn" title="Apresentar em tela cheia (F11)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -764,11 +788,29 @@ function render(m){
   document.querySelectorAll('.card').forEach(c=>{c.style.animation='none';c.offsetHeight;c.style.animation='fi .3s ease'});
 }
 
+const MONTH_LABELS={abr:'Abril',mai:'Maio',jun:'Junho',jul:'Julho',ago:'Agosto',set:'Setembro',out:'Outubro',nov:'Novembro'};
+
 function setMonth(m){
   CUR=m;
-  document.querySelectorAll('.sw-btn').forEach(b=>b.classList.toggle('active',(m==='abr'&&b.textContent.includes('Abril'))||(m==='mai'&&b.textContent.includes('Maio'))||(m==='jun'&&b.textContent.includes('Junho'))||(m==='jul'&&b.textContent.includes('Julho'))||(m==='ago'&&b.textContent.includes('Agosto'))||(m==='set'&&b.textContent.includes('Setembro'))||(m==='out'&&b.textContent.includes('Outubro'))||(m==='nov'&&b.textContent.includes('Novembro'))));
+  document.querySelectorAll('.sw-btn').forEach(b=>b.classList.toggle('active',b.dataset.m===m));
+  const curLbl=document.getElementById('yr-cur-lbl'); if(curLbl) curLbl.textContent=MONTH_LABELS[m]||'';
+  closeYearMenu();
   render(m);
 }
+
+function toggleYearMenu(){
+  const open=document.getElementById('yr-panel').classList.toggle('open');
+  document.getElementById('yr-btn').classList.toggle('open',open);
+}
+function closeYearMenu(){
+  document.getElementById('yr-panel').classList.remove('open');
+  document.getElementById('yr-btn').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('year-menu');
+  if(menu && !menu.contains(e.target)) closeYearMenu();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYearMenu()});
 
 render('nov');
 
