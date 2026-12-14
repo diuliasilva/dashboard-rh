@@ -190,10 +190,9 @@ tr:last-child td{border-bottom:none;}
 // ═══════════════════════════════════════════════════════════════
 
 const VAGAS_ABERTAS = [
-  {vaga:"Ajudante 2º turno",            tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:67, status:"Aberta"},
-  {vaga:"Executivo Comercial SP",       tipo:"—",                     abertura:"03/11/2026", diasAberto:34, status:"Stand by", obs:"Retomar a busca em janeiro/2027"},
-  {vaga:"Auxiliar/Analista Oper. 2T",   tipo:"Sub/ Maju",             abertura:"05/11/2026", diasAberto:32, status:"Stand by", obs:"Retomar a busca no fim de dezembro, início em janeiro/2027"},
-  {vaga:"Recepção",                     tipo:"Sub/ Evelin",           abertura:"26/10/2026", diasAberto:38, status:"Fechada", candidato:"Luana", fechamento:"07/12", entrevRH:10, entrevGestor:0},
+  {vaga:"Ajudante 2º turno",            tipo:"Aumento Quadro",        abertura:"01/10/2026", diasAberto:74, status:"Aberta"},
+  {vaga:"Auxiliar/Analista Oper. 2T",   tipo:"Sub/ Maju",             abertura:"07/12/2026", diasAberto:7,  status:"Aberta", obs:"Recrutamento retomado em 07/12; entrevistas agendadas para a semana de 14/12"},
+  {vaga:"Executivo Comercial SP",       tipo:"—",                     abertura:"03/11/2026", diasAberto:41, status:"Stand by", obs:"Busca só em janeiro, após nova conversa com Michell"},
 ];
 
 const SEMANAS = [
@@ -314,6 +313,16 @@ const SEMANAS = [
       {vaga:"Ajudante 2º turno",      cvs:5, reprov:2,    aprov:3,    taxaAprov:0.60,  entrevRH:0, entrevGestor:0, status:"Aberta"},
     ],
     obs:"Semana 27/11–03/12 — SC. 20 CVs; 7 de Executivo Comercial sem triagem registrada. Recepção fechada (Luana, adm. 07/12). Executivo Comercial SP em stand by até janeiro/2027; Auxiliar/Analista Oper. 2T em stand by, busca retomada no final de dezembro para início em janeiro. Sem registros de SP nesta semana."
+  },
+  {
+    id:"sem-0712", mes:"2026-12", ordem:1,
+    label:"07/12 a 11/12",
+    cvs:6, reprov:3, aprov:3, entrevRH:0, entrevGestor:0, taxaAprov:0.50,
+    vagas:[
+      {vaga:"Auxiliar/Analista Oper. 2T", cvs:4, reprov:1, aprov:3, taxaAprov:0.75, entrevRH:0, entrevGestor:0, status:"Aberta", obs:"Recrutamento retomado; entrevistas agendadas para a semana de 14/12"},
+      {vaga:"Ajudante 2º turno",          cvs:2, reprov:2, aprov:0, taxaAprov:0.0,  entrevRH:0, entrevGestor:0, status:"Aberta"},
+    ],
+    obs:"Semana 07–11/12 — SC. 6 CVs, nenhuma entrevista realizada; 3 aprovados de Auxiliar/Analista Oper. 2T com entrevista agendada para 14/12. Recrutamento de Auxiliar/Analista Oper. 2T retomado. Executivo Comercial SP sem andamento até janeiro, após nova conversa com Michell."
   }
 ];
 
@@ -632,7 +641,7 @@ function renderEntrevistas(wk){
     return;
   }
   const maxV=Math.max(1,...vagas.map(v=>Math.max(v.entrevRH||0,v.entrevGestor||0)));
-  const pend=o=>{const m=(o||'').match(/(agendar[^;—]*|agendado[^;—]*)/i);return m?`<div class="ent-pend">${m[1].trim()}</div>`:'';};
+  const pend=o=>{const m=(o||'').match(/(agendar[^;—]*|agendad[oa]s?[^;—]*)/i);return m?`<div class="ent-pend">${m[1].trim()}</div>`:'';};
   const cell=(n,color)=>{
     if(n==null) return `<div class="ent-cell"><div class="ent-track"></div><span class="ent-num" style="color:var(--fg2)">—</span></div>`;
     return `<div class="ent-cell"><div class="ent-track"><div class="ent-fill" style="width:${n/maxV*100}%;background:${color}"></div></div><span class="ent-num" style="color:${n?color:'var(--fg2)'}">${n}</span></div>`;
