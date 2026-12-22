@@ -38,6 +38,8 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--f
 .sub-btn{background:var(--panel);border:1.5px solid var(--border);border-radius:20px;
   padding:5px 14px;font-size:13px;font-weight:500;cursor:pointer;color:var(--fg2);
   transition:.15s;font-family:'Inter',system-ui,sans-serif;}
+.wk-alert{background:#EEF6F9;border:1px solid #B9D8E3;border-left:5px solid var(--teal);border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;font-size:14px;line-height:1.5;color:var(--fg);}
+.wk-alert-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);margin-bottom:4px;}
 .wk-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 10px 4px 4px;border:1px solid var(--border);border-radius:24px;background:var(--panel);}
 .wk-month{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--fg2);padding:0 6px 0 8px;}
 .wk-group .sub-btn{border-color:transparent;background:var(--bg);}
@@ -133,6 +135,7 @@ tr:last-child td{border-bottom:none;}
 
 <div id="view-semanas">
   <div id="week-tabs" class="sub-tabs"></div>
+  <div id="wk-alert"></div>
   <div id="vagas-abertas-semanal"></div>
   <div class="trend-card">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px">
@@ -326,6 +329,7 @@ const SEMANAS = [
   },
   {
     id:"sem-1412", mes:"2026-12", ordem:2,
+    destaque:"Nas últimas 2 semanas a procura por vagas caiu muito, tanto no WhatsApp do RH quanto nas candidaturas. É um cenário esperado por causa do fechamento do ano.",
     label:"14/12 a 18/12",
     cvs:4, reprov:4, aprov:0, entrevRH:0, entrevGestor:1, taxaAprov:0,
     vagas:[
@@ -488,7 +492,10 @@ function taxaColor(t){
 
 function renderSemanas(){
   const wk=SEMANAS[selSem], prev=selSem>0?SEMANAS[selSem-1]:null;
-  renderWeekTabs(); renderVagasAbertas('vagas-abertas-semanal');
+  renderWeekTabs();
+  const al=document.getElementById('wk-alert'); al.innerHTML='';
+  if(wk.destaque){const d=document.createElement('div');d.className='wk-alert';const t=document.createElement('div');t.className='wk-alert-t';t.textContent='Observação para a diretoria';const x=document.createElement('div');x.textContent=wk.destaque;d.append(t,x);al.appendChild(d);}
+  renderVagasAbertas('vagas-abertas-semanal');
   renderKPIs(wk,prev); renderFunil(wk); renderVagaBars(wk); renderEntrevistas(wk); renderTrend(); renderTable(wk);
   document.getElementById('ctx-label').textContent='Semana '+wk.label;
 }
